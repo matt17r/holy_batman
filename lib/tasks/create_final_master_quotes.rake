@@ -1,37 +1,37 @@
 # frozen_string_literal: true
 
 namespace :quotes do
-  desc 'Create final deduplicated master quote list with all manual resolutions applied'
+  desc "Create final deduplicated master quote list with all manual resolutions applied"
   task create_final_master: :environment do
     puts "\n" + "=" * 80
     puts "CREATING FINAL MASTER QUOTE LIST (DEDUPLICATED)"
     puts "=" * 80
 
     # Parse both sources
-    buzzfeed_file = Rails.root.join('agent-os/specs/2025-10-16-quote-model-and-database-seeding/planning/visuals/quote-list-buzzfeed.md')
+    buzzfeed_file = Rails.root.join("agent-os/specs/2025-10-16-quote-model-and-database-seeding/planning/visuals/quote-list-buzzfeed.md")
     buzzfeed_content = File.read(buzzfeed_file)
     buzzfeed_quotes = buzzfeed_content.split("\n").map do |line|
-      line.strip.gsub(/^\*\s+/, '').gsub(/<\/p>$/, '').strip
+      line.strip.gsub(/^\*\s+/, "").gsub(/<\/p>$/, "").strip
     end.reject(&:empty?)
 
-    fandom_file = Rails.root.join('agent-os/specs/2025-10-16-quote-model-and-database-seeding/planning/visuals/quote-list-fandom.md')
+    fandom_file = Rails.root.join("agent-os/specs/2025-10-16-quote-model-and-database-seeding/planning/visuals/quote-list-fandom.md")
     fandom_content = File.read(fandom_file)
     fandom_quotes = fandom_content.split("\n").map do |line|
-      line.strip.gsub(/^Holy\s/, 'Holy ')
+      line.strip.gsub(/^Holy\s/, "Holy ")
     end.reject(&:empty?)
 
     # Manual resolution map - maps variations to preferred form
     resolution_map = {
       # Use British spelling (Armour) from Fandom
-      'Holy Armor Plate' => 'Holy Armour Plate',
+      "Holy Armor Plate" => "Holy Armour Plate",
 
       # Use standard ASCII characters (no special chars)
-      'Holy Chocolate Éclair' => 'Holy Chocolate Eclair',
-      'Holy Cliché' => 'Holy Cliche',
-      'Holy Naïve' => 'Holy Naive',
+      "Holy Chocolate Éclair" => "Holy Chocolate Eclair",
+      "Holy Cliché" => "Holy Cliche",
+      "Holy Naïve" => "Holy Naive",
 
       # Use proper spelling
-      'Holy Unlikelyhood' => 'Holy Unlikelihood',
+      "Holy Unlikelyhood" => "Holy Unlikelihood",
 
       # Use possessive form
       "Holy New Years Eve" => "Holy New Year's Eve",
@@ -39,28 +39,28 @@ namespace :quotes do
       "Holy Human Collectors Item" => "Holy Human Collector's Item",
 
       # Use standard spelling
-      'Holy Hutzpa' => 'Holy Hutzpah',
+      "Holy Hutzpa" => "Holy Hutzpah",
 
       # Use proper punctuation
-      'Holy Frankenstein Its Alive' => "Holy Frankenstein, It's Alive",
+      "Holy Frankenstein Its Alive" => "Holy Frankenstein, It's Alive",
 
       # Use comma version
-      'Holy Knit One Pearl Two' => 'Holy Knit One, Purl Two',
+      "Holy Knit One Pearl Two" => "Holy Knit One, Purl Two",
 
       # Use hyphenated versions
-      'Holy Merry Go Around' => 'Holy Merry-go-round',
-      'Holy Jail Break' => 'Holy Jailbreak',
-      'Holy Jaw Breaker' => 'Holy Jawbreaker',
-      'Holy Self Service' => 'Holy Self-Service',
-      'Holy Switch A Roo' => 'Holy Switch-a-roo',
-      'Holy Tipoffs' => 'Holy Tip-offs',
-      'Holy Finishing-touches' => 'Holy Finishing Touches',
-      'Holy Greetings-cards' => 'Holy Greetings Cards'
+      "Holy Merry Go Around" => "Holy Merry-go-round",
+      "Holy Jail Break" => "Holy Jailbreak",
+      "Holy Jaw Breaker" => "Holy Jawbreaker",
+      "Holy Self Service" => "Holy Self-Service",
+      "Holy Switch A Roo" => "Holy Switch-a-roo",
+      "Holy Tipoffs" => "Holy Tip-offs",
+      "Holy Finishing-touches" => "Holy Finishing Touches",
+      "Holy Greetings-cards" => "Holy Greetings Cards"
     }
 
     # Quotes to completely exclude (duplicates)
     exclude_quotes = [
-      'Holy Jack In The Box - 2' # This is a duplicate of "Holy Jack in the Box"
+      "Holy Jack In The Box - 2" # This is a duplicate of "Holy Jack in the Box"
     ]
 
     # Apply resolutions to both lists
@@ -123,10 +123,10 @@ namespace :quotes do
     end
 
     # Save master list to a Ruby file
-    output_file = Rails.root.join('db/data/master_quotes.rb')
+    output_file = Rails.root.join("db/data/master_quotes.rb")
     FileUtils.mkdir_p(File.dirname(output_file))
 
-    File.open(output_file, 'w') do |f|
+    File.open(output_file, "w") do |f|
       f.puts "# frozen_string_literal: true"
       f.puts ""
       f.puts "# Master quote list generated from BuzzFeed and Fandom sources"
