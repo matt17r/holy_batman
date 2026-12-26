@@ -42,12 +42,10 @@ class QuoteDisplayTest < ApplicationSystemTestCase
     assert_text "BIFF!"
   end
 
-  test "tooltip structure is present with context label" do
+  test "tooltip holds the quote's context and only shows on hover" do
     visit root_path
-    # Verify tooltip element exists with the "Context:" label
-    assert_selector ".quote-tooltip", text: "Context:", visible: :hidden
-    # Verify tooltip has hidden class for proper hover behavior
     tooltip = find(".quote-tooltip", visible: :hidden)
+    assert_includes Quote.pluck(:context), tooltip.text(:all).strip
     assert tooltip[:class].include?("hidden"), "Tooltip should have 'hidden' class"
     assert tooltip[:class].include?("group-hover:block"), "Tooltip should have 'group-hover:block' class"
   end

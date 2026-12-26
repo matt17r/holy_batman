@@ -28,6 +28,8 @@ group :development do
 end
 
 group :test do
-  gem "capybara"
+  # Unreleased fix for Chrome 158+ rejecting Capybara's session reset (teamcapybara/capybara#2867).
+  # Go back to the released gem once a version after 3.40.0 is out.
+  gem "capybara", github: "teamcapybara/capybara", ref: "d9ae2d5b49aa0849205a86d2ac104cc4126e42c5"
   gem "selenium-webdriver"
 end

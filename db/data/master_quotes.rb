@@ -2157,5 +2157,5 @@ MASTER_QUOTES = [
     text: "Holy Zorro",
     slug: "holy-zorro",
     context: nil
-  },
+  }
 ].freeze

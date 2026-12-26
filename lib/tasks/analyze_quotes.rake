@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 namespace :quotes do
-  desc 'Analyze and compare quote sources, create master list'
+  desc "Analyze and compare quote sources, create master list"
   task analyze: :environment do
     puts "\n" + "=" * 80
     puts "QUOTE DATA ANALYSIS"
@@ -9,12 +9,12 @@ namespace :quotes do
 
     # Task 2.1: Parse BuzzFeed quote list
     puts "\n--- Task 2.1: Parsing BuzzFeed Quote List ---"
-    buzzfeed_file = Rails.root.join('agent-os/specs/2025-10-16-quote-model-and-database-seeding/planning/visuals/quote-list-buzzfeed.md')
+    buzzfeed_file = Rails.root.join("agent-os/specs/2025-10-16-quote-model-and-database-seeding/planning/visuals/quote-list-buzzfeed.md")
     buzzfeed_content = File.read(buzzfeed_file)
 
     # Extract quotes, removing markdown bullets and cleaning text
     buzzfeed_quotes = buzzfeed_content.split("\n").map do |line|
-      line.strip.gsub(/^\*\s+/, '').gsub(/<\/p>$/, '').strip
+      line.strip.gsub(/^\*\s+/, "").gsub(/<\/p>$/, "").strip
     end.reject(&:empty?)
 
     puts "BuzzFeed quotes extracted: #{buzzfeed_quotes.count}"
@@ -23,12 +23,12 @@ namespace :quotes do
 
     # Task 2.2: Parse Fandom quote list
     puts "\n--- Task 2.2: Parsing Fandom Quote List ---"
-    fandom_file = Rails.root.join('agent-os/specs/2025-10-16-quote-model-and-database-seeding/planning/visuals/quote-list-fandom.md')
+    fandom_file = Rails.root.join("agent-os/specs/2025-10-16-quote-model-and-database-seeding/planning/visuals/quote-list-fandom.md")
     fandom_content = File.read(fandom_file)
 
     # Extract quotes, removing markdown bullets
     fandom_quotes = fandom_content.split("\n").map do |line|
-      line.strip.gsub(/^Holy\s/, 'Holy ')
+      line.strip.gsub(/^Holy\s/, "Holy ")
     end.reject(&:empty?)
 
     puts "Fandom quotes extracted: #{fandom_quotes.count}"
@@ -103,7 +103,7 @@ namespace :quotes do
       if slug_tracker[slug]
         slug_duplicates << {
           slug: slug,
-          texts: [slug_tracker[slug], text]
+          texts: [ slug_tracker[slug], text ]
         }
       else
         slug_tracker[slug] = text
@@ -134,10 +134,10 @@ namespace :quotes do
     end
 
     # Save master list to a Ruby file
-    output_file = Rails.root.join('db/data/master_quotes.rb')
+    output_file = Rails.root.join("db/data/master_quotes.rb")
     FileUtils.mkdir_p(File.dirname(output_file))
 
-    File.open(output_file, 'w') do |f|
+    File.open(output_file, "w") do |f|
       f.puts "# frozen_string_literal: true"
       f.puts ""
       f.puts "# Master quote list generated from BuzzFeed and Fandom sources"
