@@ -60,7 +60,7 @@ cap production deploy            # deploys main
 BRANCH=. cap production deploy   # deploys the current branch
 ```
 
-Server setup is described at the top of `config/deploy/puma-holy-batman.service`. For the one-off move away from Kamal, see `docs/kamal-cutover.md`.
+Server setup is described at the top of `config/deploy/puma-holy-batman.service`.
 
 ## Project Structure
 
