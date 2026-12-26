@@ -28,7 +28,9 @@ threads_count = ENV.fetch("RAILS_MAX_THREADS", 3)
 threads threads_count, threads_count
 
 # Specifies the `port` that Puma will listen on to receive requests; default is 3000.
-port ENV.fetch("PORT", 3060)
+# In production only the tunnel on the same machine may connect. Elsewhere Puma's
+# default applies, and `bin/rails server` picks its own address in development.
+port ENV.fetch("PORT", 3060), ("localhost" if ENV["RAILS_ENV"] == "production")
 
 # Allow puma to be restarted by `bin/rails restart` command.
 plugin :tmp_restart
