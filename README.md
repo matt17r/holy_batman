@@ -16,7 +16,7 @@ A nostalgic quote generator celebrating the campy brilliance of the 1960s Batman
 - **Rails** Rails Edge (latest version from Github)
 - **Database** SQLite
 - **Frontend** Hotwire (Turbo + Stimulus) + Tailwind CSS
-- **Deployment** Kamal + Docker
+- **Deployment** Capistrano + Puma (systemd user service) behind a Cloudflare tunnel
 
 ## Setup
 
@@ -24,7 +24,6 @@ A nostalgic quote generator celebrating the campy brilliance of the 1960s Batman
 
 - Ruby 3.4.7
 - Rails Edge
-- Docker (for deployment)
 
 ### Local Development
 
@@ -54,15 +53,14 @@ For a better development experience with multiple local projects use `puma-dev`:
 
 ## Deployment
 
-This application uses Kamal for deployment:
+This application is deployed with Capistrano to svr-02, where Puma runs on port 3060 as the `puma-holy-batman` systemd user service.
 
 ```bash
-# Configure your deployment
-# Edit config/deploy.yml with your server details
-
-# Deploy to production
-kamal deploy
+cap production deploy            # deploys main
+BRANCH=. cap production deploy   # deploys the current branch
 ```
+
+Server setup is described at the top of `config/deploy/puma-holy-batman.service`. For the one-off move away from Kamal, see `docs/kamal-cutover.md`.
 
 ## Project Structure
 

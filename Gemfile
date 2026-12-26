@@ -5,14 +5,12 @@ gem "rails", github: "rails/rails", branch: "main"
 gem "bootsnap", require: false
 gem "importmap-rails"
 gem "jbuilder"
-gem "kamal", require: false
 gem "propshaft"
 gem "puma"
 gem "solid_cache"
 gem "sqlite3"
 gem "stimulus-rails"
 gem "tailwindcss-rails"
-gem "thruster", require: false
 gem "turbo-rails"
 
 group :development, :test do
@@ -23,6 +21,9 @@ group :development, :test do
 end
 
 group :development do
+  gem "capistrano", "~> 3.20", require: false
+  gem "capistrano-rails", "~> 1.6", require: false
+  gem "capistrano-rbenv", "~> 2.2", require: false
   gem "web-console"
 end
 

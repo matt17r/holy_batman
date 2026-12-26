@@ -1,0 +1,36 @@
+# User systemd unit for the holy.matt17r.com Puma server.
+#
+# Installation (once, as matthew on svr-02), before the first deploy:
+#   mkdir -p ~/.config/systemd/user
+#   (copy this file to ~/.config/systemd/user/puma-holy-batman.service)
+#   systemctl --user daemon-reload
+#   systemctl --user enable puma-holy-batman
+#   loginctl enable-linger matthew   # start on boot without login
+#
+# Capistrano restarts puma after each deploy via:
+#   systemctl --user restart puma-holy-batman
+
+[Unit]
+Description=Puma HTTP server (holy.matt17r.com)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/matthew/holy_batman/current
+ExecStart=/home/matthew/.rbenv/shims/bundle exec puma -C config/puma.rb
+ExecReload=/bin/kill -USR1 $MAINPID
+Restart=on-failure
+RestartSec=5
+
+Environment=RAILS_ENV=production
+Environment=PORT=3060
+Environment=PIDFILE=/home/matthew/holy_batman/shared/tmp/pids/puma.pid
+# RAILS_MASTER_KEY is not needed here: Rails reads config/master.key automatically,
+# which Capistrano symlinks from shared/config/master.key on each deploy.
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=puma-holy-batman
+
+[Install]
+WantedBy=default.target

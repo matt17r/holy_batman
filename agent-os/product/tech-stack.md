@@ -14,8 +14,8 @@
 - **Tailwind CSS** - Utility-first CSS framework for rapid UI development and custom retro styling
 
 ## Deployment
-- **Kamal** - Modern deployment tool for Rails applications with zero-downtime deploys
-- **Docker** - Containerization for consistent environments across development and production
+- **Capistrano** - Deploys releases over SSH
+- **systemd** - Runs Puma as a user service on the server
 
 ## Development Tools
 - **Rails Development Server** - Built-in development server with hot reloading
