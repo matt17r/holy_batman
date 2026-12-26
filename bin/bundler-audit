@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+require_relative "../config/boot"
+require "bundler/audit/cli"
+
+ARGV.unshift "check", "--update" if ARGV.empty?
+Bundler::Audit::CLI.start
