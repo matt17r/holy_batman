@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/rails/rails.git
-  revision: 71e53a6a1e7a2e6fab99f6cf90cecc8cf51cdfe9
+  revision: 19400c84e5e0ec58054cf874fa1a0909a792089d
   branch: main
   specs:
     actioncable (8.2.0.alpha)
