@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/rails/rails.git
-  revision: 19400c84e5e0ec58054cf874fa1a0909a792089d
+  revision: e89aef87bda76bf5af6e103f788c563a15327beb
   branch: main
   specs:
     actioncable (8.2.0.alpha)
@@ -199,7 +199,7 @@ GEM
       net-imap
       net-pop
       net-smtp
-    marcel (2.1.0)
+    marcel (2.2.0)
     matrix (0.4.3)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
